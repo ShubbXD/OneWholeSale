@@ -1,0 +1,124 @@
+"use client";
+import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import Lenis from "@studio-freight/lenis";
+
+export default function Certificate() {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const threshold = 12;
+
+  // ✅ Initialize smooth scroll
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  }, []);
+
+  // ✅ Handle card tilt
+  const handleMove = (e) => {
+    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - left) / width - 0.5;
+    const y = (e.clientY - top) / height - 0.5;
+    setTilt({ x: y * -threshold, y: x * threshold });
+  };
+
+  // ✅ Certificates data
+  const certificates = [
+    {
+      img: "/certificate.jpg",
+      title: "ISO-Certified Smart Agri Innovation",
+      desc: "Recognized for advancing sustainable agriculture through data-driven IoT systems and AI-based crop analytics.",
+    },
+    {
+      img: "/award1.jpg",
+      title: "National Innovation Recognition 2024",
+      desc: "Awarded for outstanding contributions to rural agri-tech and smart farm automation, enabling better yield forecasting.",
+    },
+    {
+      img: "/award2.jpg",
+      title: "IoT Excellence Certification",
+      desc: "Certified for excellence in developing connected systems for real-time environmental and soil health monitoring.",
+    },
+  ];
+
+  return (
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        * {
+          font-family: 'Poppins', sans-serif;
+        }
+      `}</style>
+
+      <section
+        className="relative py-20 px-6 md:px-12 bg-[url('https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/hero/gridBackground.png')] bg-cover bg-center bg-no-repeat overflow-hidden text-black"
+      >
+        {/* Section Title */}
+        <motion.div
+          className="text-center max-w-2xl mx-auto mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          viewport={{ once: true }}
+        >
+          <h1 className="text-5xl font-bold mb-3">Recognition & Certification</h1>
+          <p className="text-slate-700 text-sm">
+            Celebrating our milestones, partnerships, and certifications that affirm our commitment to innovation in agri-tech.
+          </p>
+        </motion.div>
+
+        {/* ✅ Certificate Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 justify-items-center">
+          {certificates.map((item, index) => (
+            <motion.div
+              key={index}
+              className="rounded-2xl shadow-2xl overflow-hidden bg-white/80 backdrop-blur-sm border border-green-100 cursor-pointer transition-transform duration-300 ease-out max-w-sm md:max-w-md"
+              onMouseMove={handleMove}
+              onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+              style={{
+                transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+              }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut", delay: index * 0.2 }}
+              viewport={{ once: true }}
+            >
+              <img
+                src={item.img}
+                alt={item.title}
+                className="w-full h-60 object-cover"
+              />
+              <div className="p-6">
+                <h3 className="text-xl font-semibold text-green-900 mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-gray-700 leading-relaxed">{item.desc}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Background Glow Animation */}
+        <motion.div
+          className="absolute top-1/2 left-1/2 w-[500px] h-[500px] bg-green-200/40 rounded-full blur-3xl -z-10"
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.6, 0.3],
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        ></motion.div>
+      </section>
+    </>
+  );
+}
