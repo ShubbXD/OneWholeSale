@@ -79,7 +79,7 @@ export default function Certificate() {
           {certificates.map((item, index) => (
             <motion.div
               key={index}
-              className="rounded-2xl shadow-2xl overflow-hidden bg-white/80 backdrop-blur-sm border border-green-100 cursor-pointer transition-transform duration-300 ease-out max-w-sm md:max-w-md"
+              className="group rounded-2xl shadow-2xl overflow-hidden bg-white/80 backdrop-blur-sm border border-green-100 cursor-pointer transition-transform duration-500 ease-out max-w-sm md:max-w-md hover:shadow-green-200 hover:shadow-2xl hover:scale-105"
               onMouseMove={handleMove}
               onMouseLeave={() => setTilt({ x: 0, y: 0 })}
               style={{
@@ -90,16 +90,20 @@ export default function Certificate() {
               transition={{ duration: 0.6, ease: "easeOut", delay: index * 0.2 }}
               viewport={{ once: true }}
             >
-              <img
-                src={item.img}
-                alt={item.title}
-                className="w-full h-60 object-cover"
-              />
+              <div className="overflow-hidden">
+                <img
+                  src={item.img}
+                  alt={item.title}
+                  className="w-full h-60 object-cover transform transition-transform duration-700 group-hover:scale-110"
+                />
+              </div>
               <div className="p-6">
-                <h3 className="text-xl font-semibold text-green-900 mb-2">
+                <h3 className="text-xl font-semibold text-black mb-2 group-hover:text-green-700 transition-colors duration-300">
                   {item.title}
                 </h3>
-                <p className="text-sm text-gray-700 leading-relaxed">{item.desc}</p>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             </motion.div>
           ))}
