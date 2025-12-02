@@ -10,6 +10,7 @@ import Brand from "./components/Brand";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer"
 
+
 const App = () => {
   return (
     <div className="App">
@@ -22,7 +23,7 @@ const App = () => {
       <Certificate/>
       <Brand/>
       <Contact/>
-      <Footer/>
+      
     </div>
   );
 };

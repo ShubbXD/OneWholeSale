@@ -5,16 +5,18 @@ import Lenis from "@studio-freight/lenis";
 
 export default function OurBrand() {
   const companyLogos = [
-    "slack",
-    "framer",
-    "netflix",
-    "google",
-    "linkedin",
-    "instagram",
-    "facebook",
+    "C1.png",
+    "C2.png",
+    "C3.png",
+    "C4.jpeg",
+    "C5.png",
+    "C6.png",
+    "C7.png",
+    "C8.png",
+    "C9.png",
+    "C10.png",
   ];
 
-  // ✅ Initialize smooth scrolling
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
@@ -46,13 +48,13 @@ export default function OurBrand() {
             transform: translateX(0%);
           }
           100% {
-            transform: translateX(-50%);
+            transform: translateX(-60%);
           }
         }
       `}</style>
 
       <section className="relative py-20 px-6 md:px-12 bg-[url('https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/hero/gridBackground.png')] bg-cover bg-center bg-no-repeat overflow-hidden text-black">
-        {/* Title */}
+        
         <motion.div
           className="text-center max-w-2xl mx-auto mb-10"
           initial={{ opacity: 0, y: 20 }}
@@ -66,36 +68,35 @@ export default function OurBrand() {
           </p>
         </motion.div>
 
-        {/* Marquee Container */}
         <div className="overflow-hidden w-full relative max-w-6xl mx-auto select-none mt-10">
-          {/* Gradient Fades */}
+
           <div className="absolute left-0 top-0 h-full w-20 z-10 pointer-events-none bg-gradient-to-r from-white to-transparent" />
           <div className="absolute right-0 top-0 h-full w-20 z-10 pointer-events-none bg-gradient-to-l from-white to-transparent" />
 
-          {/* Animated Logos */}
           <motion.div
-            className="marquee-inner flex will-change-transform min-w-[200%]"
+            className="marquee-inner flex will-change-transform min-w-[160%]"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
             viewport={{ once: true }}
           >
-            <div className="flex items-center justify-center gap-10 py-4">
-              {[...companyLogos, ...companyLogos].map((company, index) => (
-                <motion.img
-                  key={index}
-                  src={`https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/companyLogo/${company}.svg`}
-                  alt={company}
-                  className="h-14 w-auto object-contain opacity-80 hover:opacity-100 hover:scale-110 transition-all duration-300"
-                  draggable={false}
-                  whileHover={{ scale: 1.15 }}
-                />
-              ))}
+            <div className="flex items-center justify-center gap-14 py-4">
+              {[...companyLogos, ...companyLogos].map((logo, index) => {
+                return (
+                  <motion.img
+                    key={index}
+                    src={logo}
+                    alt={`Logo ${index + 1}`}
+                    className="h-20 w-auto object-contain opacity-80 hover:opacity-100 transition-all duration-300"
+                    draggable={false}
+                    whileHover={{ scale: 1.15 }}
+                  />
+                );
+              })}
             </div>
           </motion.div>
         </div>
 
-        {/* Background Glow Animation */}
         <motion.div
           className="absolute top-1/2 left-1/2 w-[500px] h-[500px] bg-green-200/40 rounded-full blur-3xl -z-10"
           animate={{

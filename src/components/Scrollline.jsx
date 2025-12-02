@@ -73,19 +73,19 @@ export default function ScrollLine() {
   const journeySteps = [
     {
       title: "Identifying Farmers' Needs",
-      text: "Our journey began with understanding the challenges small farmers face in crop management and post-harvest storage.",
+      text: "Our journey began with understanding local challenges small farmers face in crop management and post-harvest storage",
       x: 50,
       y: 10,
     },
     {
-      title: "Building IoT-Enabled Solutions",
-      text: "We developed smart, modular storage and monitoring solutions to reduce post-harvest losses and improve productivity.",
+      title: "Building networks for the Farmers,by the farmers",
+      text: "We create communities of farmers and FPOs to share knowledge, resources, and best practices for sustainable agriculture",
       x: 300,
       y: 750,
     },
     {
-      title: "Collaborating with Local Communities",
-      text: "Partnering with farmers and local cooperatives to ensure solutions are practical, affordable, and scalable.",
+      title: "Credit and Market Linkage for Farmers",
+      text: "We partner with different NBFCs and corporate buyers to provide farmers with access to affordable credit and reliable markets for their produce",
       x: 100,
       y: 1500,
     },

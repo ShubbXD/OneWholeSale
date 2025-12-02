@@ -30,8 +30,11 @@ export default function Contact() {
         }
       `}</style>
 
-      <section className="relative py-20 px-6 md:px-12 bg-[url('https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/hero/gridBackground.png')] bg-cover bg-center bg-no-repeat overflow-hidden text-black">
-        
+      {/* ⬇️ Added id="contact" here */}
+      <section
+        id="contact"
+        className="relative py-20 px-6 md:px-12 bg-[url('https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/hero/gridBackground.png')] bg-cover bg-center bg-no-repeat overflow-hidden text-black"
+      >
         {/* Title Section */}
         <motion.div
           className="text-center max-w-2xl mx-auto mb-12"

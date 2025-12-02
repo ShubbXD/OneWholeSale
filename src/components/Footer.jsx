@@ -75,8 +75,8 @@ export default function Footer() {
           <div>
             <h2 className="font-semibold mb-5 text-gray-900">Get in touch</h2>
             <div className="text-sm space-y-2 text-gray-700">
-              <p>+91 98765 43210</p>
-              <p>contact@onewholesale.in</p>
+              <p>+91 8917581393</p>
+              <p>info@onewholesale.in</p>
             </div>
           </div>
         </div>

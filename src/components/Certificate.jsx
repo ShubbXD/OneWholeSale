@@ -32,19 +32,19 @@ export default function Certificate() {
   // ✅ Certificates data
   const certificates = [
     {
-      img: "/certificate.jpg",
-      title: "ISO-Certified Smart Agri Innovation",
-      desc: "Recognized for advancing sustainable agriculture through data-driven IoT systems and AI-based crop analytics.",
+      img: "A1.png",
+      title: "Finalist (Global Fintech & ecommerce platform) at Gitex 2023, Dubai",
+      desc: "Recognized among top global innovators at GITEX Dubai for creating a scalable fintech & ecommerce solution with strong international potential.",
     },
     {
-      img: "/award1.jpg",
-      title: "National Innovation Recognition 2024",
-      desc: "Awarded for outstanding contributions to rural agri-tech and smart farm automation, enabling better yield forecasting.",
+      img: "A2.png",
+      title: "Top 200 Startups by IDFC leap to Unicorn 2022-23",
+      desc: "Selected among India’s most promising early-stage startups for innovation, growth potential, and impactful problem-solving.",
     },
     {
-      img: "/award2.jpg",
-      title: "IoT Excellence Certification",
-      desc: "Certified for excellence in developing connected systems for real-time environmental and soil health monitoring.",
+      img: "A3.png",
+      title: "Top 20 Startup(Fund Stack 2023) by Startup Odisha",
+      desc: "Acknowledged by Startup Odisha for demonstrating strong product vision, market readiness, and a sustainable business model.",
     },
   ];
 
@@ -68,7 +68,7 @@ export default function Certificate() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           viewport={{ once: true }}
         >
-          <h1 className="text-5xl font-bold mb-3">Recognition & Certification</h1>
+          <h1 className="text-5xl font-bold mb-3">Recognitions & Awards</h1>
           <p className="text-slate-700 text-sm">
             Celebrating our milestones, partnerships, and certifications that affirm our commitment to innovation in agri-tech.
           </p>
@@ -90,13 +90,15 @@ export default function Certificate() {
               transition={{ duration: 0.6, ease: "easeOut", delay: index * 0.2 }}
               viewport={{ once: true }}
             >
-              <div className="overflow-hidden">
+              {/* ✅ Updated image section (Fix for A2 & A3 zoom) */}
+              <div className="overflow-hidden bg-white flex items-center justify-center h-64">
                 <img
                   src={item.img}
                   alt={item.title}
-                  className="w-full h-60 object-cover transform transition-transform duration-700 group-hover:scale-110"
+                  className="max-h-full max-w-full object-contain transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
+
               <div className="p-6">
                 <h3 className="text-xl font-semibold text-black mb-2 group-hover:text-green-700 transition-colors duration-300">
                   {item.title}
